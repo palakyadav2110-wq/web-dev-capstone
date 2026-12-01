@@ -1,3 +1,0 @@
-import mongoose from 'mongoose';
-const messageSchema=new mongoose.Schema({room:{type:mongoose.Schema.Types.ObjectId,ref:'Room',required:true},sender:{type:mongoose.Schema.Types.ObjectId,ref:'User',required:true},text:{type:String,trim:true,maxLength:4000,default:''},attachment:{url:String,name:String,mime:String},replyTo:{type:mongoose.Schema.Types.ObjectId,ref:'Message'},reactions:[{emoji:String,user:{type:mongoose.Schema.Types.ObjectId,ref:'User'}}],readBy:[{type:mongoose.Schema.Types.ObjectId,ref:'User'}],edited:{type:Boolean,default:false},deleted:{type:Boolean,default:false}}, {timestamps:true});
-export default mongoose.model('Message',messageSchema);
